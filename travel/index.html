@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelNest</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f5f2ed;
+      color: #222;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 15px 15px;
+      background: #fff;
+      min-height: 100vh;
+    }
+
+    nav {
+      background: #ff7e2e;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-radius: 0 0 15px 15px;
+      margin: 0 -15px 0;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    .logo i {
+      margin-right: 6px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 4px 12px;
+      font-size: 0.9rem;
+      border-radius: 20px;
+      transition: background 0.3s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .nav-links a i {
+      margin-right: 4px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px 5px 20px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hero-text h1 span {
+      color: #ff7e2e;
+    }
+
+    .hero-text p {
+      font-size: 0.95rem;
+      color: #666;
+      margin: 8px 0 15px;
+      max-width: 350px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ff7e2e;
+      color: #fff;
+      padding: 8px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #e56a1a;
+    }
+
+    .btn i {
+      margin-right: 6px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 15px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: #ff7e2e;
+      border-radius: 3px;
+      margin-top: 2px;
+    }
+
+    .section-sub {
+      color: #777;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .dest-card {
+      background: #faf8f5;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .dest-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .dest-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dest-info {
+      padding: 10px 12px 12px;
+    }
+
+    .dest-info h3 {
+      font-size: 0.95rem;
+    }
+
+    .dest-info p {
+      font-size: 0.75rem;
+      color: #777;
+      margin: 2px 0 4px;
+    }
+
+    .dest-info .price {
+      font-weight: 700;
+      color: #ff7e2e;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .service-item {
+      background: #faf8f5;
+      padding: 14px 10px;
+      border-radius: 12px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .service-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .service-item i {
+      font-size: 1.8rem;
+      color: #ff7e2e;
+      margin-bottom: 2px;
+    }
+
+    .service-item h4 {
+      font-size: 0.9rem;
+    }
+
+    .service-item p {
+      font-size: 0.7rem;
+      color: #777;
+    }
+
+    .testimonial {
+      background: #faf8f5;
+      padding: 16px 20px;
+      border-radius: 14px;
+      max-width: 450px;
+      margin: 4px 0 8px;
+    }
+
+    .testimonial i {
+      color: #ff7e2e;
+      font-size: 1rem;
+      opacity: 0.3;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      color: #333;
+    }
+
+    .testimonial .author {
+      font-weight: 600;
+      font-style: normal;
+      margin-top: 4px;
+      font-size: 0.9rem;
+    }
+
+    .testimonial .author span {
+      font-weight: 400;
+      color: #888;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 10px 10px;
+      margin-top: 20px;
+      border-top: 1px solid #eee;
+      color: #888;
+      font-size: 0.8rem;
+    }
+
+    footer .social {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    footer .social a {
+      color: #999;
+      font-size: 1rem;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+
+    footer .social a:hover {
+      color: #ff7e2e;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+        border-radius: 0;
+        margin: 0 -15px;
+      }
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-text p {
+        margin: 8px auto 15px;
+      }
+      .hero-image img {
+        max-width: 220px;
+      }
+      .nav-links a {
+        padding: 3px 8px;
+        font-size: 0.8rem;
+      }
+      .dest-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+      .dest-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav>
+    <div class="logo"><i class="fas fa-plane-departure"></i> TravelNest</div>
+    <div class="nav-links">
+      <a href="#"><i class="fas fa-home"></i> Home</a>
+      <a href="#destinations"><i class="fas fa-map-pin"></i> Destinations</a>
+      <a href="#services"><i class="fas fa-concierge-bell"></i> Services</a>
+      <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Explore the <span>World</span></h1>
+      <p>Discover amazing destinations and plan your perfect trip.</p>
+      <a href="#destinations" class="btn"><i class="fas fa-compass"></i> Explore</a>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop&crop=center&auto=format" alt="Travel">
+    </div>
+  </section>
+
+  <section id="destinations" style="padding: 8px 0;">
+    <h2 class="section-title">Destinations</h2>
+    <p class="section-sub">Popular places to visit</p>
+    <div class="dest-grid">
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=200&fit=crop&crop=center&auto=format" alt="Bali">
+        <div class="dest-info">
+          <h3>Bali</h3>
+          <p>Indonesia</p>
+          <span class="price">$899</span>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=400&h=200&fit=crop&crop=center&auto=format" alt="Paris">
+        <div class="dest-info">
+          <h3>Paris</h3>
+          <p>France</p>
+          <span class="price">$1,299</span>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&h=200&fit=crop&crop=center&auto=format" alt="Maldives">
+        <div class="dest-info">
+          <h3>Maldives</h3>
+          <p>Indian Ocean</p>
+          <span class="price">$1,899</span>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400&h=200&fit=crop&crop=center&auto=format" alt="Swiss Alps">
+        <div class="dest-info">
+          <h3>Swiss Alps</h3>
+          <p>Switzerland</p>
+          <span class="price">$1,499</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="padding: 16px 0 8px;">
+    <h2 class="section-title">Services</h2>
+    <p class="section-sub">We make travel easy</p>
+    <div class="services-grid">
+      <div class="service-item">
+        <i class="fas fa-plane"></i>
+        <h4>Flights</h4>
+        <p>Best fares</p>
+      </div>
+      <div class="service-item">
+        <i class="fas fa-hotel"></i>
+        <h4>Hotels</h4>
+        <p>Comfort stays</p>
+      </div>
+      <div class="service-item">
+        <i class="fas fa-umbrella-beach"></i>
+        <h4>Tours</h4>
+        <p>Guided trips</p>
+      </div>
+      <div class="service-item">
+        <i class="fas fa-car"></i>
+        <h4>Cars</h4>
+        <p>Rental options</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 8px 0;">
+    <h2 class="section-title">Testimonial</h2>
+    <div class="testimonial">
+      <i class="fas fa-quote-left"></i>
+      <p>“TravelNest made our trip unforgettable. Everything was perfectly arranged.”</p>
+      <div class="author">— Priya S. <span>· Bali 2025</span></div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding: 8px 0 4px;">
+    <h2 class="section-title">Ready to Go?</h2>
+    <p class="section-sub">Let's plan your adventure</p>
+    <a href="#" class="btn"><i class="fas fa-envelope"></i> Contact Us</a>
+  </section>
+
+  <footer>
+    <div class="social">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2026 TravelNest · Simple &amp; Clean</p>
+  </footer>
+</div>
+
+</body>
+</html>
